@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Analysis of Nagpur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: black;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #333;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        h2 {
+            color: #fff;
+            margin: 30px 0 20px;
+            font-size: 2rem;
+            border-left: 4px solid #666;
+            padding-left: 15px;
+        }
+        
+        .content-section {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+        
+        /* Image-Interpretation Split Layout */
+        .split-container {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+            min-height: 500px;
+        }
+        
+        /* Image side - with continuous slow pop-up pop-down animation */
+        .image-side {
+            flex: 1.2;
+            background: transparent;
+            border-radius: 8px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Image container with slow continuous pulse animation */
+        .image-container {
+            position: relative;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid #333;
+            transition: border-color 0.3s ease;
+            background: transparent;
+            overflow: hidden;
+            display: inline-block;
+            animation: slowPulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes slowPulse {
+            0% {
+                transform: scale(1);
+                border-color: #333;
+                box-shadow: 0 0 0px rgba(255,255,255,0);
+            }
+            50% {
+                transform: scale(1.03);
+                border-color: #666;
+                box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            }
+            100% {
+                transform: scale(1);
+                border-color: #333;
+                box-shadow: 0 0 0px rgba(255,255,255,0);
+            }
+        }
+        
+        .image-container img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-container:hover {
+            animation-play-state: paused; /* Pause animation on hover */
+            border-color: #888;
+        }
+        
+        /* Interpretation side - pops on hover */
+        .interpretation-side {
+            flex: 1;
+            background: #1a1a1a;
+            border-radius: 8px;
+            border: 1px solid #333;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+            max-height: 600px;
+            overflow-y: auto;
+            transition: all 0.5s ease; /* Smooth transition for pop effect */
+        }
+        
+        .interpretation-side:hover {
+            transform: scale(1.02);
+            border-color: #666;
+            box-shadow: 0 0 25px rgba(255,255,255,0.15);
+            background: #222;
+        }
+        
+        .interpretation-side h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #444;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .interpretation-content {
+            color: #ddd;
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+        
+        .interpretation-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .interpretation-content ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .interpretation-content li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #ddd;
+        }
+        
+        .interpretation-content li:before {
+            content: "►";
+            color: #666;
+            font-size: 0.9rem;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+        
+        /* Custom scrollbar for interpretation */
+        .interpretation-side::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .interpretation-side::-webkit-scrollbar-track {
+            background: #222;
+            border-radius: 4px;
+        }
+        
+        .interpretation-side::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+        
+        .interpretation-side::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        @media (max-width: 968px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .split-container {
+                flex-direction: column;
+            }
+            
+            .image-side, .interpretation-side {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>URBAN ANALYSIS OF NAGPUR</h1>
+        </header>
+        
+        <main>
+            <!-- Overview Section -->
+            <section class="content-section">
+                <h2>OVERVIEW</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388314/pexels-photo-36388314.jpeg" alt="Overview Map of Nagpur" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>Nagpur, the winter capital of Maharashtra, is a major urban center in Central India. Known as the "Orange City," it's a rapidly developing metropolis with rich cultural heritage and strategic geographical importance. The city covers an area of 228 km² with a population of over 2.5 million people. Located at the geographic center of India, Nagpur serves as a major logistics and transportation hub.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- BUILTUP AREA Section -->
+            <section class="content-section">
+                <h2>BUILTUP AREA</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388314/pexels-photo-36388314.jpeg" alt="Built-up Area Map of Nagpur" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The urban region maps of Nagpur Municipality from 1994 to 2024 clearly depict the pattern and progression of urban growth over time. In 1994, urban development was mainly confined to the central part of the city, indicating a compact urban core with minimal expansion toward the outskirts. By 2004, the city began expanding outward, particularly along major road networks, showing the early influence of infrastructure development on urban spread.</p>
+                            <p>The 2014 map reveals a significant increase in both urban density and spatial extent. Urban patches expanded toward the southern, eastern, and southeastern areas, and many fragmented patches appeared in the peripheral zones, indicating suburban growth and land-use conversion. By 2024, urban areas became more continuous and widespread, covering a large portion of the municipal boundary. The merging of urban patches suggests increased infill development and urban consolidation.</p>
+                            <p>Overall, the maps highlight rapid and sustained urbanization driven by population growth, economic activities, and improved connectivity. This expansion underscores the growing pressure on land resources and the importance of planned and sustainable urban development within Nagpur Municipality.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- SPATIAL PATTERN ANALYSIS Section -->
+            <section class="content-section">
+                <h2>SPATIAL PATTERN ANALYSIS</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388324/pexels-photo-36388324.jpeg" alt="Spatial Pattern Map of Nagpur" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The spatial pattern analysis of Nagpur Municipality for 1994, 2004, 2014, and 2024 reveals a clear transition in urban structure over three decades. In 1994, the city is characterized by a dominant primary core in the central area, surrounded by a secondary core and a broad sub-urban fringe, while scattered settlements are mainly confined to the outer periphery. By 2004, the primary and secondary cores expand outward, indicating intensification of urban activities and consolidation of the central city.</p>
+                            <p>The 2014 map shows further outward growth of the secondary core and sub-urban fringe, suggesting increased peri-urban development and absorption of surrounding areas into the urban system. Scattered settlements begin to reduce as they merge into the expanding fringe. By 2024, the primary core becomes more extensive and continuous, while the secondary core and sub-urban fringe occupy much of the municipal area. This pattern reflects a shift from a compact core-based city to a more integrated and spatially extensive urban structure driven by sustained urbanization and infrastructure expansion.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- LISA STATISTICS Section -->
+            <section class="content-section">
+                <h2>LISA STATISTICS</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388327/pexels-photo-36388327.jpeg" alt="LISA Cluster Map" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The LISA maps of Nagpur Municipality for 1994, 2004, 2014, and 2024 reveal clear spatial autocorrelation patterns in urban development over time. In 1994, Low–Low clusters dominate the central and surrounding areas, indicating zones of relatively low urban intensity with similar neighboring characteristics, while High–High clusters are sparse and localized. By 2004, Low–Low clusters expand spatially, suggesting consolidation of similar land-use characteristics, whereas High–High clusters begin to emerge along developing corridors.</p>
+                            <p>The 2014 map shows increased clustering, with both High–High and Low–Low clusters becoming more distinct, reflecting intensified urban growth and spatial polarization. By 2024, High–High clusters are more prominent and spatially continuous, particularly in the eastern and central parts of the city, indicating concentrated urban development. The presence of Low–High and High–Low outliers highlights transitional zones experiencing rapid change. Overall, the LISA results demonstrate increasing spatial dependency and growing urban concentration in Nagpur over the three-decade period.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- LEI Section -->
+            <section class="content-section">
+                <h2>LEI</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388328/pexels-photo-36388328.jpeg" alt="LEI Classification Map" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The Land Expansion Index maps of Nagpur Municipality clearly illustrate the spatial pattern and evolution of urban growth from 1994 to 2024. During the 1994–2004 period, urban development was primarily characterized by edge expansion around the existing urban core, indicating outward growth from already built-up areas, with limited infilling. In the 2004–2014 phase, edge expansion continued to dominate, particularly along major transport corridors, while scattered outlying patches began to appear, marking the onset of urban sprawl.</p>
+                            <p>The 2014–2024 period shows a noticeable increase in outlying growth, suggesting rapid peripheral expansion and conversion of non-urban land. Infill development is also observed within the core, reflecting densification of existing urban areas. The cumulative 1994–2024 map highlights extensive peripheral edge expansion combined with moderate infilling, demonstrating a transition from compact urban growth to a more dispersed urban form. Overall, the results indicate sustained urban expansion driven by infrastructure development, population growth, and land-use change in Nagpur Municipality.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FRACTAL DIMENSION ANALYSIS Section -->
+            <section class="content-section">
+                <h2>FRACTAL DIMENSION ANALYSIS</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388330/pexels-photo-36388330.jpeg" alt="Fractal Dimension Analysis Map" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The fractal dimension analysis maps of Nagpur Municipality for 1994, 2004, 2014, and 2024 reveal the evolving complexity and spatial structure of urban growth. In 1994, lower fractal dimension values dominate the central areas, indicating relatively compact and less complex urban patterns. By 2004, an increase in moderate fractal values is observed, reflecting outward expansion and growing spatial irregularity along the urban fringe.</p>
+                            <p>The 2014 map shows a further rise in higher fractal dimension classes, particularly toward the eastern and southern parts, suggesting increased fragmentation and dispersed development. By 2024, high fractal dimension values become more widespread, indicating a more complex, heterogeneous, and spatially fragmented urban form. This progression highlights a shift from compact growth to a more irregular and sprawling urban structure over time. Overall, the results demonstrate intensifying urban complexity driven by rapid expansion, infrastructure development, and land-use transformation within Nagpur Municipality.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DASYMETRIC MAPPING Section -->
+            <section class="content-section">
+                <h2>DASYMETRIC MAPPING</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388338/pexels-photo-36388338.jpeg" alt="Dasymetric Population Map" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The dasymetric population maps of Nagpur for 2001 show a clear concentration of population in the central part of the city, where very high density areas dominate, representing the main residential and commercial core. Around this central zone, moderate density areas form a transition belt, while the western and south-western outskirts display low and very low population density, indicating industrial land, open spaces, or less developed settlements. The overall spatial pattern reflects a compact and monocentric urban structure, where most of the population was concentrated near the city centre with limited outward expansion toward the municipal boundary.</p>
+                            <p>By 2011, significant spatial changes are observed in the distribution of population. High and very high density zones expanded outward toward the eastern, northern, and south-eastern parts of the city, showing rapid urbanization and increasing land-use intensity. Many previously low-density peripheral areas transformed into moderate and high-density residential zones, indicating urban sprawl and conversion of open land into built-up areas. The shrinking of very low density regions and the spread of settlements along transport corridors suggest improved connectivity and suburban growth. Overall, the city evolved from a compact urban form in 2001 to a more dispersed and expanding urban structure in 2011, reflecting population growth, migration, infrastructure development, and continuous residential expansion.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- URBANIZATION INDEX Section -->
+            <section class="content-section">
+                <h2>URBANIZATION INDEX</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388351/pexels-photo-36388351.jpeg" alt="Urbanization Index Map" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The Urbanisation Index maps of Nagpur for 1994, 2004, 2014, and 2024 show a clear spatial gradient in urban development across the municipality. In 1994, higher urbanisation values are mainly concentrated in the peripheral zones, while the central wards display relatively lower values, indicating an already developed and saturated urban core. By 2004, urbanisation intensifies and expands toward the surrounding wards, reflecting increasing built-up density and infrastructural growth beyond the city center.</p>
+                            <p>During 2014, the index values further increase in both inner and outer zones, suggesting consolidation of urban activities and gradual infill within intermediate areas. By 2024, high urbanisation index values dominate most peripheral and semi-peripheral wards, while the core remains comparatively stable. Overall, the pattern indicates continuous outward urbanisation accompanied by gradual densification, highlighting a shift from compact core development to widespread urban growth across Nagpur's municipal limits.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- URBAN EXPANSION INDEX Section -->
+            <section class="content-section">
+                <h2>URBAN EXPANSION INDEX</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388359/pexels-photo-36388359.jpeg" alt="Urban Expansion Index Map" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The Urban Expansion Index maps of Nagpur reveal a clear core–periphery pattern of urban growth from 1994 to 2024. During 1994–2004, higher expansion index values are concentrated mainly along the outer municipal zones, while the central city shows comparatively lower values, indicating an already saturated urban core. In the 2004–2014 period, expansion intensifies notably in the eastern, northern, and southern peripheral wards, reflecting rapid outward growth and conversion of surrounding land into urban uses.</p>
+                            <p>Between 2014 and 2024, high expansion zones further consolidate along the municipal boundary, suggesting continued peripheral development, though at a more spatially distributed scale. The cumulative map (1994–2024) highlights persistent high expansion in the fringe areas compared to the stable inner core. Overall, the results indicate a dominant pattern of urban sprawl characterized by outward expansion from the center toward Nagpur's periphery.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- URBAN EXPANSION INTENSITY INDEX Section -->
+            <section class="content-section">
+                <h2>URBAN EXPANSION INTENSITY INDEX</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388362/pexels-photo-36388362.jpeg" alt="UEII Intensity Map" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The Urban Expansion Intensity Index maps of Nagpur show clear spatial variation and temporal shifts in the intensity of urban growth from 1994 to 2024. During 1994–2004, high expansion intensity is mainly observed in the eastern and southern sectors, while the central zones exhibit lower intensity, indicating outward expansion from an established urban core. In the 2004–2014 period, high-intensity zones expand further along specific radial directions, suggesting accelerated development driven by infrastructure and economic activities.</p>
+                            <p>Between 2014 and 2024, the overall intensity becomes relatively moderate, with high-intensity pockets confined mostly to selected peripheral sectors, reflecting partial saturation of earlier growth zones. The cumulative map for 1994–2024 highlights persistent high-intensity expansion in the outer rings compared to the inner core. Overall, the pattern suggests a shift from rapid, directional urban growth to more dispersed and controlled expansion across Nagpur's periphery.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANNUAL URBAN EXPANSION RATE Section -->
+            <section class="content-section">
+                <h2>ANNUAL URBAN EXPANSION RATE</h2>
+                <div class="split-container">
+                    <div class="image-side">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/36388373/pexels-photo-36388373.jpeg" alt="Annual Urban Expansion Rate Graph" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="interpretation-side">
+                        <h3>INTERPRETATION</h3>
+                        <div class="interpretation-content">
+                            <p>The Annual Urban Expansion Rate maps of Nagpur Municipality reveal distinct spatial and temporal patterns of urban growth between 1994 and 2024. During 1994–2004, higher expansion rates are mainly concentrated in the outer peripheral zones, while the central areas show relatively low growth, indicating outward-oriented expansion from an already established core. In the 2004–2014 period, urban expansion intensifies along specific radial directions, particularly toward the eastern and southern sectors, reflecting corridor-based development influenced by infrastructure and connectivity.</p>
+                            <p>Between 2014 and 2024, the expansion rate becomes more moderate overall, with reduced growth in the core and selective high-growth pockets at the fringe, suggesting partial saturation of central areas and controlled peripheral development. The cumulative map for 1994–2024 clearly highlights sustained high expansion in the outer rings compared to the inner zones. Overall, the pattern indicates a transition from rapid peripheral sprawl to relatively stabilized growth, emphasizing long-term outward urbanization of Nagpur.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>© 2024 Urban Analysis of Nagpur | All Rights Reserved</p>
+        </footer>
+    </div>
+</body>
+</html>
